@@ -1,1 +1,365 @@
-[]
+[
+ {
+  "id": "antioxidantien-salat",
+  "titel": "Antioxidantien-Salat mit Roter Bete und Linsen",
+  "beschreibung": "Rotkohl, Rote Bete, Granatapfel, Linsen und Walnüsse mit Zitronen-Dressing. Hält sich gut, perfekt zum Vorbereiten.",
+  "portionen": 3,
+  "zeit_min": 20,
+  "zeit_geschaetzt": true,
+  "zutaten": [
+   {
+    "menge": "1/4",
+    "name": "Rotkohl",
+    "key": "rotkohl",
+    "basis": false,
+    "optional": false
+   },
+   {
+    "menge": "3",
+    "name": "gekochte Rote Bete",
+    "key": "rote bete",
+    "basis": false,
+    "optional": false
+   },
+   {
+    "menge": "1",
+    "name": "Granatapfel",
+    "key": "granatapfel",
+    "basis": false,
+    "optional": false
+   },
+   {
+    "menge": "200 g",
+    "name": "braune Linsen, gekocht",
+    "key": "linsen",
+    "basis": false,
+    "optional": false
+   },
+   {
+    "menge": "1 kleine",
+    "name": "rote Zwiebel",
+    "key": "zwiebel",
+    "basis": false,
+    "optional": false
+   },
+   {
+    "menge": "1 Handvoll",
+    "name": "Walnüsse",
+    "key": "walnuss",
+    "basis": false,
+    "optional": false
+   },
+   {
+    "menge": "1 Bund",
+    "name": "Dill",
+    "key": "dill",
+    "basis": false,
+    "optional": false
+   },
+   {
+    "menge": "1",
+    "name": "Zitrone (Saft)",
+    "key": "zitrone",
+    "basis": false,
+    "optional": false
+   },
+   {
+    "menge": "3–4 EL",
+    "name": "Olivenöl",
+    "key": "olivenöl",
+    "basis": true,
+    "optional": false
+   },
+   {
+    "menge": "1 EL",
+    "name": "Granatapfelsirup (oder Balsamico und Ahornsirup)",
+    "key": "granatapfelsirup",
+    "basis": false,
+    "optional": true
+   },
+   {
+    "menge": "1 TL",
+    "name": "Senf",
+    "key": "senf",
+    "basis": true,
+    "optional": false
+   },
+   {
+    "menge": "1",
+    "name": "Knoblauchzehe",
+    "key": "knoblauch",
+    "basis": false,
+    "optional": false
+   },
+   {
+    "menge": "",
+    "name": "Chilipulver",
+    "key": "chilipulver",
+    "basis": true,
+    "optional": false
+   },
+   {
+    "menge": "",
+    "name": "Salz",
+    "key": "salz",
+    "basis": true,
+    "optional": false
+   }
+  ],
+  "schritte": [
+   "Rotkohl und Rote Bete in feine Würfel schneiden, die rote Zwiebel fein hacken.",
+   "Granatapfel entkernen und Walnüsse grob hacken.",
+   "Alles mit den Linsen in eine große Schüssel geben und frischen Dill dazugeben.",
+   "Für das Dressing Zitronensaft, Olivenöl, Granatapfelsirup, Senf und gepressten Knoblauch verrühren. Mit Salz und Chili abschmecken.",
+   "Dressing über den Salat geben und alles gut vermischen."
+  ],
+  "tags": [
+   "salat",
+   "vegan"
+  ],
+  "quelle": "",
+  "notiz": "Der letzte Schritt war im Original abgeschnitten und ist ergänzt.",
+  "erstellt": "2026-12-19"
+ },
+ {
+  "id": "karotten-bandnudel-salat",
+  "titel": "Karotten-Bandsalat mit Sesam",
+  "beschreibung": "Hauchdünne Karottenstreifen mit Lauchzwiebeln, Petersilie und würzigem Sesam-Soja-Dressing.",
+  "portionen": 2,
+  "zeit_min": 15,
+  "zeit_geschaetzt": true,
+  "zutaten": [
+   {
+    "menge": "4",
+    "name": "Karotten",
+    "key": "karotte",
+    "basis": false,
+    "optional": false
+   },
+   {
+    "menge": "5–6",
+    "name": "dünne Lauchzwiebeln",
+    "key": "lauchzwiebel",
+    "basis": false,
+    "optional": false
+   },
+   {
+    "menge": "1 Handvoll",
+    "name": "Petersilie, fein gehackt",
+    "key": "petersilie",
+    "basis": false,
+    "optional": false
+   },
+   {
+    "menge": "2 EL",
+    "name": "gerösteter Sesam",
+    "key": "sesam",
+    "basis": false,
+    "optional": false
+   },
+   {
+    "menge": "3 EL",
+    "name": "Walnuss- oder Sesamöl (oder Olivenöl)",
+    "key": "öl",
+    "basis": true,
+    "optional": false
+   },
+   {
+    "menge": "2 EL",
+    "name": "Sojasoße",
+    "key": "sojasoße",
+    "basis": false,
+    "optional": false
+   },
+   {
+    "menge": "1 TL",
+    "name": "Honig (oder Zucker)",
+    "key": "honig",
+    "basis": true,
+    "optional": false
+   },
+   {
+    "menge": "1 gehäufter TL",
+    "name": "Chiliflocken (Pul Biber)",
+    "key": "chiliflocken",
+    "basis": true,
+    "optional": false
+   },
+   {
+    "menge": "1/2 kleine",
+    "name": "Zitrone (Saft)",
+    "key": "zitrone",
+    "basis": false,
+    "optional": false
+   },
+   {
+    "menge": "1 EL",
+    "name": "Essig",
+    "key": "essig",
+    "basis": true,
+    "optional": false
+   },
+   {
+    "menge": "1 große",
+    "name": "Knoblauchzehe, gepresst",
+    "key": "knoblauch",
+    "basis": false,
+    "optional": false
+   },
+   {
+    "menge": "",
+    "name": "Salz",
+    "key": "salz",
+    "basis": true,
+    "optional": false
+   }
+  ],
+  "schritte": [
+   "Karotten schälen und mit dem Sparschäler in lange, dünne Streifen schneiden.",
+   "Lauchzwiebeln fein schneiden, gern längs. Das helle Ende kann weg.",
+   "Karotten, Lauchzwiebeln und Petersilie in eine Schüssel geben.",
+   "Alle Zutaten fürs Dressing verrühren und darübergießen.",
+   "Mit den Händen leicht durchkneten, damit die Karotten weich werden. Sofort servieren."
+  ],
+  "tags": [
+   "roh",
+   "salat",
+   "schnell",
+   "vegetarisch"
+  ],
+  "quelle": "",
+  "notiz": "Aus dem Türkischen übersetzt, im Original „Retinol Salatası“.",
+  "erstellt": "2026-12-19"
+ },
+ {
+  "id": "fenchel-kichererbsen-salat",
+  "titel": "Knuspriger Fenchel-Kichererbsen-Salat",
+  "beschreibung": "Gehobelter Fenchel mit Kräutern auf Tahini-Joghurt, dazu knusprige Ofen-Kichererbsen und Granatapfel.",
+  "portionen": 2,
+  "zeit_min": 35,
+  "zeit_geschaetzt": true,
+  "zutaten": [
+   {
+    "menge": "1 Dose",
+    "name": "Kichererbsen, abgespült und gut getrocknet",
+    "key": "kichererbsen",
+    "basis": false,
+    "optional": false
+   },
+   {
+    "menge": "1 TL",
+    "name": "Olivenöl",
+    "key": "olivenöl",
+    "basis": true,
+    "optional": false
+   },
+   {
+    "menge": "2 TL",
+    "name": "Ahorn- oder Dattelsirup",
+    "key": "ahornsirup",
+    "basis": true,
+    "optional": false
+   },
+   {
+    "menge": "1 TL",
+    "name": "Paprikapulver",
+    "key": "paprikapulver",
+    "basis": true,
+    "optional": false
+   },
+   {
+    "menge": "1/2 TL",
+    "name": "Kreuzkümmel",
+    "key": "kreuzkümmel",
+    "basis": true,
+    "optional": false
+   },
+   {
+    "menge": "",
+    "name": "Salz",
+    "key": "salz",
+    "basis": true,
+    "optional": false
+   },
+   {
+    "menge": "200 g",
+    "name": "Joghurt (oder veganer Joghurt)",
+    "key": "joghurt",
+    "basis": false,
+    "optional": false
+   },
+   {
+    "menge": "1–2 TL",
+    "name": "Tahini",
+    "key": "tahini",
+    "basis": false,
+    "optional": false
+   },
+   {
+    "menge": "1–2 TL",
+    "name": "Zitronensaft",
+    "key": "zitrone",
+    "basis": false,
+    "optional": false
+   },
+   {
+    "menge": "1",
+    "name": "Fenchelknolle",
+    "key": "fenchel",
+    "basis": false,
+    "optional": false
+   },
+   {
+    "menge": "1 Handvoll",
+    "name": "Petersilie",
+    "key": "petersilie",
+    "basis": false,
+    "optional": false
+   },
+   {
+    "menge": "1 kleine Handvoll",
+    "name": "Dill",
+    "key": "dill",
+    "basis": false,
+    "optional": false
+   },
+   {
+    "menge": "1/2",
+    "name": "Granatapfel (Kerne)",
+    "key": "granatapfel",
+    "basis": false,
+    "optional": false
+   },
+   {
+    "menge": "",
+    "name": "Pfeffer oder Chiliflocken",
+    "key": "pfeffer",
+    "basis": true,
+    "optional": false
+   },
+   {
+    "menge": "",
+    "name": "Zitronenzeste",
+    "key": "zitronenzeste",
+    "basis": false,
+    "optional": true
+   }
+  ],
+  "schritte": [
+   "Ofen auf 200 Grad vorheizen.",
+   "Kichererbsen mit Olivenöl, 1 TL Sirup, Paprikapulver, Kreuzkümmel und Salz mischen und 25 bis 30 Minuten knusprig backen.",
+   "Joghurt, Tahini, Zitronensaft, 1 TL Sirup und Salz verrühren und als Basis in eine Schüssel streichen.",
+   "Fenchel fein hobeln und mit Petersilie und Dill mischen. Nach Wunsch mit etwas Zitronensaft und Salz kurz ziehen lassen.",
+   "Fenchel auf das Dressing geben, warme Kichererbsen darauf verteilen und mit Granatapfelkernen toppen.",
+   "Mit etwas Olivenöl, Pfeffer oder Chiliflocken und Zitronenzeste abschließen."
+  ],
+  "tags": [
+   "salat",
+   "ofen",
+   "vegetarisch"
+  ],
+  "quelle": "",
+  "notiz": "Mit veganem Joghurt ist es vegan.",
+  "erstellt": "2026-12-19"
+ }
+]
