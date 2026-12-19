@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rezeptbox</title>
+<meta name="description" content="Gespeicherte Lieblingsrezepte: Salate, Rohkost und einfache gesunde Gerichte. Suche nach Zutaten aus dem Kühlschrank.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Rezeptbox">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#1f6b45">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="manifest" href="manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1913);--card:light-dark(#f1f6ec,#1a2a20);--ink:light-dark(#17231b,#eef4ec);--mute:light-dark(#56665b,#a7b8ab);--leaf:light-dark(#1f6b45,#18573a);--leafink:light-dark(#1f6b45,#8fd6a5);--tomato:light-dark(#cf3f2a,#ff7d66);--lemon:#f4cf4a;--line:light-dark(#d9e3d3,#2c3f33);--okbg:light-dark(#e2f1dc,#1f3b29);--notebg:light-dark(#fff4cf,#3a3215)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Figtree,system-ui,-apple-system,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+body.lock{overflow:hidden}
+h1,h2,h3,.dt{font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1.1;margin:0}
+h2{font-size:26px;margin:30px 0 12px}h2.first{margin-top:22px}
+h3{font-size:21px;margin:24px 0 10px}
+p{margin:0}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--lemon);outline-offset:2px}
+.top{background:var(--leaf);color:#fff;padding:calc(env(safe-area-inset-top) + 16px) 0 18px}
+.top .wrap{display:grid;grid-template-columns:1fr auto;align-items:center;gap:12px}
+.top h1{font-size:38px}
+.top p{opacity:.85;font-size:16px;margin-top:4px}
+.bowl{width:118px;height:auto}
+.wrap{max-width:760px;margin:0 auto;padding:0 18px}
+main.wrap{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:10;background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.tabs div{max-width:760px;margin:0 auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.tabs button{background:none;border:0;padding:8px 2px 6px;display:grid;justify-items:center;gap:2px;font-size:14px;font-weight:600;color:var(--mute);min-height:62px}
+.tabs svg{width:27px;height:27px}
+.tabs button[aria-current=page]{color:var(--leafink)}
+.ask{background:var(--card);border-radius:22px;padding:18px;margin-top:20px}
+.ask label{display:block;font-family:"Young Serif",Georgia,serif;font-size:24px;margin-bottom:10px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.row>input{flex:1 1 180px}
+.between{justify-content:space-between;margin:10px 0}
+input,select{font-size:17px;padding:12px 14px;border:1.5px solid var(--line);border-radius:14px;background:var(--bg);width:100%;min-height:50px}
+select{width:auto}
+.btn{background:var(--tomato);color:#fff;border:0;border-radius:14px;padding:12px 20px;min-height:52px;font-weight:700;font-size:17px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn.wide{width:100%;margin-top:14px}
+.link{background:none;border:0;color:var(--tomato);font-weight:600;padding:10px 0;min-height:44px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}
+.chip{background:var(--bg);border:1.5px solid var(--line);border-radius:999px;padding:8px 15px;min-height:44px;font-size:16px;font-weight:600}
+.chip[aria-pressed=true],.chip.on{background:var(--leaf);border-color:var(--leaf);color:#fff}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.rc{background:var(--card);border-radius:18px;overflow:hidden;display:grid}
+.rc-main{background:none;border:0;text-align:left;padding:16px 16px 12px;display:grid;gap:4px;width:100%}
+.rc-t{font-family:"Young Serif",Georgia,serif;font-size:21px;line-height:1.15}
+.rc-m{color:var(--mute);font-size:15px;font-weight:600}
+.rc-z{color:var(--mute);font-size:15px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.rc .x-in{padding:0 16px 14px;display:grid;gap:6px;font-size:16px}
+.have{color:var(--leafink);font-weight:600}
+.miss{color:var(--tomato);font-weight:600}
+.okall{background:var(--okbg);border-radius:10px;padding:6px 10px;font-weight:700;justify-self:start}
+.small{font-size:15px;min-height:44px;padding:8px 14px;justify-self:start}
+.mute{color:var(--mute)}
+.note{background:var(--notebg);border-radius:14px;padding:12px 14px;margin:12px 0}
+.empty{background:var(--card);border-radius:22px;padding:22px;margin-top:22px}
+.sheet{position:fixed;inset:0;z-index:20;background:var(--bg);overflow-y:auto;-webkit-overflow-scrolling:touch;padding-bottom:calc(40px + env(safe-area-inset-bottom))}
+.sheet-top{position:sticky;top:0;background:var(--leaf);color:#fff;padding:calc(env(safe-area-inset-top) + 6px) 10px 6px;display:flex;justify-content:space-between;align-items:center;z-index:2}
+.sheet-top button{background:none;border:0;color:#fff;font-weight:700;font-size:17px;min-height:48px;padding:0 10px}
+.dt{font-size:36px;margin-top:22px}
+.lead{font-size:18px;margin-top:8px;color:var(--mute)}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 4px}
+.facts span{background:var(--card);border-radius:12px;padding:8px 14px}
+.facts b{font-size:20px}
+.pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.pills span{background:var(--okbg);border-radius:999px;padding:3px 12px;font-size:14px;font-weight:600}
+.zl{list-style:none;padding:0;margin:0}
+.zl li{border-bottom:1px solid var(--line)}
+.zl label{display:flex;gap:12px;align-items:center;font-size:17px;padding:10px 0;min-height:48px}
+.zl input{width:24px;height:24px;min-height:0;accent-color:var(--leaf);flex:none}
+.zl input:checked+span{text-decoration:line-through;color:var(--mute)}
+.steps{padding-left:0;list-style:none;counter-reset:s;margin:0}
+.steps li{counter-increment:s;display:grid;grid-template-columns:40px minmax(0,1fr);gap:10px;margin:0 0 14px}
+.steps li::before{content:counter(s);background:var(--lemon);color:#17231b;font-weight:700;border-radius:50%;width:34px;height:34px;display:grid;place-items:center}
+.acts{margin-top:28px}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom));z-index:50;background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:14px;font-weight:600;max-width:calc(100% - 32px);text-align:center}
+.toast[hidden]{display:none}
+details summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+@media(max-width:420px){.top h1{font-size:32px}.bowl{width:92px}.dt{font-size:30px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div><h1>Rezeptbox</h1><p id="count">Deine Lieblingsrezepte</p></div>
+  <svg class="bowl" viewBox="0 0 140 100" aria-hidden="true">
+    <ellipse cx="44" cy="40" rx="26" ry="11" fill="#86c96e" transform="rotate(-28 44 40)"/>
+    <ellipse cx="96" cy="38" rx="28" ry="11" fill="#4ea05b" transform="rotate(24 96 38)"/>
+    <ellipse cx="70" cy="30" rx="22" ry="11" fill="#a6db86" transform="rotate(-6 70 30)"/>
+    <ellipse cx="58" cy="26" rx="14" ry="6" fill="#3f8f4e" transform="rotate(30 58 26)"/>
+    <circle cx="57" cy="45" r="11" fill="#e5533d"/><circle cx="57" cy="45" r="6.5" fill="#f2826c"/>
+    <circle cx="88" cy="48" r="10" fill="#e5533d"/><circle cx="88" cy="48" r="5.5" fill="#f2826c"/>
+    <circle cx="73" cy="51" r="8.5" fill="#eef7dc" stroke="#6aa84f" stroke-width="3"/>
+    <circle cx="39" cy="52" r="7" fill="#eef7dc" stroke="#6aa84f" stroke-width="3"/>
+    <circle cx="104" cy="53" r="5" fill="#f4cf4a"/><circle cx="110" cy="46" r="4" fill="#f4cf4a"/>
+    <path d="M12 52h116c0 27-25 44-58 44S12 79 12 52z" fill="#f4cf4a"/>
+    <path d="M30 70c10 10 24 15 40 15" stroke="#fff" stroke-opacity=".5" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <path d="M10 52h120" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+  </svg>
+</div></header>
+
+<main class="wrap" id="main"><p class="mute" style="margin-top:24px">Rezepte werden geladen …</p></main>
+<div id="sheet"></div>
+
+<nav class="tabs" aria-label="Bereiche"><div>
+  <button data-act="nav" data-v="ideen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>Ideen</button>
+  <button data-act="nav" data-v="kuehl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M5 10h14M9 5v2M9 13v3"/></svg>Kühlschrank</button>
+  <button data-act="nav" data-v="rezepte"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v17H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 21.5A2.5 2.5 0 0 1 6.5 19H20v3H6.5"/></svg>Rezepte</button>
+</div></nav>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script>
+{
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const cap = t => t.charAt(0).toUpperCase() + t.slice(1);
+const FILTERS = [['alle','Alle'],['roh','Roh'],['salat','Salat'],['schnell','Bis 15 Min'],['warm','Warm'],['fav','Favoriten']];
+const SYN = {'rauke':'rucola','frühlingszwiebel':'lauchzwiebel','frühlingszwiebeln':'lauchzwiebel','möhre':'karotte','möhren':'karotte','mohrrübe':'karotte','mohrrüben':'karotte','rüebli':'karotte','paprikaschote':'paprika','paprikaschoten':'paprika','erdapfel':'kartoffel','erdäpfel':'kartoffel','porree':'lauch','zucchino':'zucchini','pilz':'champignon','pilze':'champignon','champignons':'champignon','cocktailtomate':'tomate','cocktailtomaten':'tomate','kirschtomate':'tomate','kirschtomaten':'tomate','cherrytomaten':'tomate','salatgurke':'gurke','limone':'limette','jogurt':'joghurt','babyspinat':'spinat','blattspinat':'spinat','rote beete':'rote bete','randen':'rote bete','kichererbse':'kichererbsen','eier':'ei'};
+
+/* Favourites and "made it" live only on this phone. */
+let local = {fav:{}, cooked:{}};
+try { const l = JSON.parse(localStorage.getItem('rb-local') || '{}'); local = {fav: l.fav || {}, cooked: l.cooked || {}}; } catch {}
+const saveLocal = () => { try { localStorage.setItem('rb-local', JSON.stringify(local)); } catch {} };
+
+const S = {view:'ideen', list:[], loaded:false, err:'', fridge:[], q:'', f:'alle', sort:'neu', shuffle:0, open:null};
+try { const f = JSON.parse(localStorage.getItem('rb-fridge') || '[]'); if (Array.isArray(f)) S.fridge = f.map(String); } catch {}
+
+const pad = n => String(n).padStart(2,'0');
+const today = () => { const d = new Date(); return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`; };
+const fmtDay = s => { const [y,m,d] = String(s).split('-').map(Number); return y ? new Date(y,m-1,d).toLocaleDateString('de-DE',{day:'numeric',month:'long'}) : ''; };
+const daysAgo = s => { const [y,m,d] = String(s||'').split('-').map(Number); if (!y) return 999; return Math.round((new Date(new Date().toDateString()) - new Date(y,m-1,d)) / 864e5); };
+const isFav = r => !!local.fav[r.id];
+function stem(w){ w = String(w||'').toLowerCase().trim().replace(/\s+/g,' '); if (SYN[w]) w = SYN[w]; if (w.length > 4) { if (w.endsWith('en')) w = w.slice(0,-2); else if (/[nes]$/.test(w)) w = w.slice(0,-1); } return w; }
+function localKey(name){ const s = String(name||'').toLowerCase().replace(/\(.*?\)/g,' ').replace(/[^a-zäöüß\s-]/g,' ').trim(); const w = s.split(/\s+/).filter(Boolean).pop() || s; return SYN[s] || SYN[w] || w; }
+function hits(term, z){
+  const t = stem(term); if (t.length < 2) return false;
+  const k = stem(z.key || localKey(z.name)), n = String(z.name||'').toLowerCase();
+  if (z.basis) return k === t;
+  return k === t || (t.length >= 3 && (k.includes(t) || n.includes(t))) || (k.length >= 3 && t.includes(k));
+}
+function rng(seed){ let h = 2166136261; for (const c of seed) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return () => { h += 0x6D2B79F5; let t = h; t = Math.imul(t ^ t >>> 15, t | 1); t ^= t + Math.imul(t ^ t >>> 7, t | 61); return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function toast(msg){ const t = $('#toast'); t.textContent = msg; t.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => t.hidden = true, 3200); }
+
+function applyFilter(list, f){
+  if (f === 'alle') return list;
+  if (f === 'fav') return list.filter(isFav);
+  if (f === 'schnell') return list.filter(r => (r.tags||[]).includes('schnell') || (r.zeit_min && r.zeit_min <= 15));
+  return list.filter(r => (r.tags||[]).includes(f));
+}
+const byNewest = (a,b) => String(b.erstellt||'').localeCompare(String(a.erstellt||''));
+function pickDaily(pool, n){
+  const fresh = pool.filter(r => daysAgo(local.cooked[r.id]) > 5);
+  const src = (fresh.length >= n ? fresh : pool).slice().sort((a,b) => a.id < b.id ? -1 : 1);
+  const rand = rng(today() + '|' + S.shuffle + '|' + S.f);
+  for (let i = src.length - 1; i > 0; i--) { const j = Math.floor(rand() * (i + 1)); [src[i], src[j]] = [src[j], src[i]]; }
+  return src.slice(0, n);
+}
+function fridgeMatch(r){
+  const used = new Set(), have = [], miss = [], pantry = [];
+  for (const z of (r.zutaten||[])) {
+    const m = S.fridge.find(t => hits(t, z));
+    if (m) { have.push(z); used.add(m); }
+    else if (z.basis) pantry.push(z);
+    else if (!z.optional) miss.push(z);
+  }
+  return {have, miss, pantry, n: used.size};
+}
+const names = zs => esc(zs.map(z => z.name).join(', '));
+
+function meta(r){ return [r.zeit_min ? r.zeit_min + ' Min' : '', ...(r.tags||[]).slice(0,3).map(cap), isFav(r) ? '★' : ''].filter(Boolean).map(esc).join(' · '); }
+function card(r, extra = ''){
+  return `<article class="rc"><button class="rc-main" data-act="open" data-id="${esc(r.id)}"><span class="rc-t">${esc(r.titel || 'Ohne Namen')}</span><span class="rc-m">${meta(r)}</span><span class="rc-z">${names((r.zutaten||[]).filter(z => !z.basis).slice(0,6))}</span></button>${extra ? `<div class="x-in">${extra}</div>` : ''}</article>`;
+}
+const chips = (k, opts, cur) => `<div class="chips" role="group">${opts.map(([v,l]) => `<button class="chip" data-act="chip" data-k="${k}" data-v="${v}" aria-pressed="${v === cur}">${l}</button>`).join('')}</div>`;
+const emptyState = () => `<section class="empty"><h2 class="first" style="margin-top:0">Noch keine Rezepte</h2><p style="margin-top:10px">Schick neue Rezepte einfach weiter wie bisher, als Screenshot oder Link. Sie erscheinen dann hier.</p></section>`;
+const loading = () => `<p class="mute" style="margin-top:24px">Rezepte werden geladen …</p>`;
+
+function vIdeen(){
+  if (!S.list.length) return emptyState();
+  const pool = applyFilter(S.list, S.f), picks = pickDaily(pool, 3);
+  return `<section class="ask"><label for="home-fridge">Was hast du noch da?</label>
+    <form data-form="homefridge" class="row"><input id="home-fridge" placeholder="z. B. Paprika, Gurke" autocomplete="off" enterkeyhint="search"><button class="btn">Suchen</button></form></section>
+  <h2>Vorschläge für heute</h2>${chips('f', FILTERS, S.f)}
+  <div class="grid">${picks.length ? picks.map(r => card(r)).join('') : `<p class="mute">${S.f === 'fav' ? 'Noch keine Favoriten. Tippe in einem Rezept oben auf „Merken“.' : 'Dazu gibt es noch kein Rezept.'}</p>`}</div>
+  ${pool.length > 3 ? '<button class="btn ghost wide" data-act="shuffle">Andere Vorschläge</button>' : ''}
+  <h2>Zuletzt dazugekommen</h2><div class="grid">${S.list.slice().sort(byNewest).slice(0,3).map(r => card(r)).join('')}</div>`;
+}
+function topIngredients(){
+  const c = new Map();
+  for (const r of S.list) for (const z of (r.zutaten||[])) { if (z.basis) continue; const k = z.key || localKey(z.name); if (!k) continue; c.set(k, (c.get(k) || 0) + 1); }
+  return [...c].sort((a,b) => b[1] - a[1]).slice(0, 12).map(e => e[0]);
+}
+function vKuehl(){
+  if (!S.list.length) return emptyState();
+  const sug = S.fridge.length ? [] : topIngredients();
+  return `<h2 class="first">Was hast du im Kühlschrank?</h2>
+  <form data-form="fridge" class="row"><input id="fridge-in" placeholder="Zutat eintippen, z. B. Paprika" autocomplete="off" enterkeyhint="done"><button class="btn">Dazu</button></form>
+  <div class="chips" style="margin-top:12px">${S.fridge.map((t,i) => `<button class="chip on" data-act="rmf" data-i="${i}" aria-label="${esc(t)} entfernen">${esc(t)} &nbsp;×</button>`).join('')}</div>
+  ${S.fridge.length ? '<button class="link" data-act="clearf">Alle entfernen</button>' : ''}
+  ${sug.length ? `<p class="mute">Oft in deinen Rezepten, zum Antippen:</p><div class="chips">${sug.map(k => `<button class="chip" data-act="addf" data-v="${esc(k)}">${esc(cap(k))}</button>`).join('')}</div>` : ''}
+  <div id="res">${fridgeResults()}</div>`;
+}
+function fridgeResults(){
+  if (!S.fridge.length) return '';
+  const R = S.list.map(r => ({r, m: fridgeMatch(r)})).filter(x => x.m.n > 0).sort((a,b) => a.m.miss.length - b.m.miss.length || b.m.n - a.m.n);
+  const block = x => card(x.r, `<p class="have">Hast du: ${names(x.m.have)}</p>` + (x.m.miss.length
+    ? `<p class="miss">Fehlt noch: ${names(x.m.miss)}</p><button class="btn ghost small" data-act="copy" data-t="${esc(x.m.miss.map(z => (z.menge ? z.menge + ' ' : '') + z.name).join('\n'))}">Einkaufsliste kopieren</button>`
+    : `<p class="okall">Alles da!</p>`) + (x.m.pantry.length ? `<p class="mute">Aus dem Vorrat: ${names(x.m.pantry)}</p>` : ''));
+  const ready = R.filter(x => !x.m.miss.length), almost = R.filter(x => x.m.miss.length && x.m.miss.length <= 3), more = R.filter(x => x.m.miss.length > 3);
+  let h = '';
+  if (!R.length) h += `<p class="note">Keins deiner Rezepte enthält ${esc(S.fridge.join(', '))}. Versuch eine andere Zutat.</p>`;
+  if (ready.length) h += `<h3>Kannst du sofort machen</h3><div class="grid">${ready.map(block).join('')}</div>`;
+  if (almost.length) h += `<h3>Fast – du musst nur noch kaufen</h3><div class="grid">${almost.map(block).join('')}</div>`;
+  if (more.length) h += `<details style="margin-top:20px"><summary>Braucht noch mehr Zutaten (${more.length})</summary><div class="grid" style="margin-top:10px">${more.map(block).join('')}</div></details>`;
+  return h;
+}
+function listResults(){
+  const terms = S.q.toLowerCase().split(/[\s,]+/).filter(Boolean);
+  const L = applyFilter(S.list, S.f).filter(r => { const hay = [r.titel, r.beschreibung, ...(r.tags||[]), ...(r.zutaten||[]).flatMap(z => [z.name, z.key])].join(' ').toLowerCase(); return terms.every(t => hay.includes(t) || hay.includes(stem(t))); });
+  L.sort(S.sort === 'zeit' ? (a,b) => (a.zeit_min || 999) - (b.zeit_min || 999) : S.sort === 'az' ? (a,b) => String(a.titel).localeCompare(String(b.titel), 'de') : byNewest);
+  return `<p class="mute" style="margin-bottom:10px">${L.length} ${L.length === 1 ? 'Rezept' : 'Rezepte'}</p>` + (L.length ? `<div class="grid">${L.map(r => card(r)).join('')}</div>` : '<p class="note">Nichts gefunden. Versuch ein anderes Wort.</p>');
+}
+function vRezepte(){
+  if (!S.list.length) return emptyState();
+  return `<h2 class="first">Alle Rezepte</h2>
+  <input id="q" type="search" placeholder="Suchen: Name oder Zutat" value="${esc(S.q)}" autocomplete="off" enterkeyhint="search" aria-label="Rezepte suchen">
+  <div style="margin-top:12px">${chips('f', FILTERS, S.f)}</div>
+  <div class="row between"><span></span><select id="sort" aria-label="Sortieren"><option value="neu">Neueste zuerst</option><option value="zeit">Schnellste zuerst</option><option value="az">A bis Z</option></select></div>
+  <div id="res">${listResults()}</div>`;
+}
+function vDetail(r){
+  const q = String(r.quelle || '').trim(), c = local.cooked[r.id];
+  return `<div class="sheet" role="dialog" aria-modal="true" aria-label="${esc(r.titel)}"><div class="sheet-top"><button data-act="close">‹ Zurück</button><button data-act="fav" aria-pressed="${isFav(r)}">${isFav(r) ? '★ Favorit' : '☆ Merken'}</button></div>
+  <div class="wrap"><h1 class="dt">${esc(r.titel)}</h1>${r.beschreibung ? `<p class="lead">${esc(r.beschreibung)}</p>` : ''}
+  <div class="facts">${r.zeit_min ? `<span><b>${esc(r.zeit_min)}</b> Min${r.zeit_geschaetzt ? ' (geschätzt)' : ''}</span>` : ''}${r.portionen ? `<span><b>${esc(r.portionen)}</b> ${r.portionen == 1 ? 'Portion' : 'Portionen'}</span>` : ''}</div>
+  ${(r.tags||[]).length ? `<div class="pills">${r.tags.map(t => `<span>${esc(cap(t))}</span>`).join('')}</div>` : ''}
+  <h2>Zutaten</h2><ul class="zl">${(r.zutaten||[]).map(z => `<li><label><input type="checkbox"><span>${z.menge ? `<b>${esc(z.menge)}</b> ` : ''}${esc(z.name)}${z.optional ? ' <span class="mute">(optional)</span>' : ''}</span></label></li>`).join('')}</ul>
+  ${(r.schritte||[]).length ? `<h2>Zubereitung</h2><ol class="steps">${r.schritte.map(s => `<li><span>${esc(s)}</span></li>`).join('')}</ol>` : ''}
+  ${r.notiz ? `<h2>Notiz</h2><p class="note">${esc(r.notiz)}</p>` : ''}
+  ${/^https:\/\//i.test(q) ? `<a class="btn ghost wide" href="${esc(q)}" target="_blank" rel="noopener">Video auf Instagram ansehen</a>` : ''}
+  ${c ? `<p class="mute" style="margin-top:16px">Zuletzt gemacht: ${esc(fmtDay(c))}</p>` : ''}
+  <div class="row acts"><button class="btn" data-act="cooked">Heute gemacht</button></div>
+  </div></div>`;
+}
+
+function render(){
+  $('#count').textContent = S.list.length ? `${S.list.length} ${S.list.length === 1 ? 'Rezept' : 'Rezepte'} gespeichert` : 'Deine Lieblingsrezepte';
+  document.querySelectorAll('.tabs button').forEach(b => b.dataset.v === S.view ? b.setAttribute('aria-current','page') : b.removeAttribute('aria-current'));
+  const v = {ideen: vIdeen, kuehl: vKuehl, rezepte: vRezepte}[S.view] || vIdeen;
+  $('#main').innerHTML = S.err ? `<p class="note" style="margin-top:20px">${esc(S.err)}</p>` : (S.loaded ? v() : loading());
+  const so = $('#sort'); if (so) so.value = S.sort;
+  renderSheet();
+}
+function renderSheet(){
+  const r = S.open && S.list.find(x => x.id === S.open);
+  const top = $('.sheet')?.scrollTop || 0, was = !!$('.sheet');
+  $('#sheet').innerHTML = r ? vDetail(r) : '';
+  document.body.classList.toggle('lock', !!r);
+  if (r && was) $('.sheet').scrollTop = top;
+}
+const go = v => { S.view = v; S.open = null; render(); scrollTo(0, 0); };
+function addFridge(raw){
+  for (const t of String(raw||'').split(/[,;\n]+| und /).map(s => s.trim()).filter(Boolean))
+    if (!S.fridge.some(x => stem(x) === stem(t))) S.fridge.push(cap(t));
+  saveFridge();
+}
+function saveFridge(){ try { localStorage.setItem('rb-fridge', JSON.stringify(S.fridge)); } catch {} }
+
+document.addEventListener('click', async e => {
+  const b = e.target.closest('[data-act]'); if (!b) return;
+  const a = b.dataset.act, cur = S.open && S.list.find(r => r.id === S.open);
+  if (a === 'nav') return go(b.dataset.v);
+  if (a === 'chip') { S[b.dataset.k] = b.dataset.v; S.shuffle = 0; const y = scrollY; render(); scrollTo(0, y); return; }
+  if (a === 'shuffle') { S.shuffle++; const y = scrollY; render(); scrollTo(0, y); return; }
+  if (a === 'open') { S.open = b.dataset.id; renderSheet(); return; }
+  if (a === 'close') { S.open = null; render(); return; }
+  if (a === 'addf') { addFridge(b.dataset.v); render(); return; }
+  if (a === 'rmf') { S.fridge.splice(+b.dataset.i, 1); saveFridge(); render(); return; }
+  if (a === 'clearf') { S.fridge = []; saveFridge(); render(); return; }
+  if (a === 'copy') { try { await navigator.clipboard.writeText(b.dataset.t); toast('Einkaufsliste kopiert'); } catch { toast('Kopieren ging nicht: ' + b.dataset.t.replace(/\n/g, ', ')); } return; }
+  if (!cur) return;
+  if (a === 'fav') { local.fav[cur.id] ? delete local.fav[cur.id] : local.fav[cur.id] = true; saveLocal(); renderSheet(); toast(local.fav[cur.id] ? 'Gemerkt' : 'Nicht mehr gemerkt'); return; }
+  if (a === 'cooked') { local.cooked[cur.id] = today(); saveLocal(); renderSheet(); toast('Schön! Eingetragen.'); return; }
+});
+document.addEventListener('submit', e => {
+  e.preventDefault(); const f = e.target.dataset.form;
+  if (f === 'homefridge') { const v = $('#home-fridge').value; if (!v.trim()) return; S.fridge = []; addFridge(v); go('kuehl'); }
+  if (f === 'fridge') { const v = $('#fridge-in').value; if (!v.trim()) return; addFridge(v); render(); $('#fridge-in').focus(); }
+});
+document.addEventListener('input', e => { if (e.target.id === 'q') { S.q = e.target.value; $('#res').innerHTML = listResults(); } });
+document.addEventListener('change', e => { if (e.target.id === 'sort') { S.sort = e.target.value; $('#res').innerHTML = listResults(); } });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && S.open) { S.open = null; render(); } });
+
+fetch('recipes.json?v=' + Date.now(), {cache: 'no-store'})
+  .then(r => { if (!r.ok) throw 0; return r.json(); })
+  .then(list => { S.list = (Array.isArray(list) ? list : []).filter(r => r && r.id && r.titel); S.loaded = true; render(); })
+  .catch(() => { S.err = 'Die Rezepte lassen sich gerade nicht laden. Prüf die Internetverbindung und öffne die Rezeptbox nochmal.'; render(); });
+render();
+}
+</script>
+</body>
+</html>

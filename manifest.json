@@ -1,0 +1,10 @@
+{
+  "name": "Rezeptbox",
+  "short_name": "Rezeptbox",
+  "lang": "de",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#1f6b45",
+  "icons": [{ "src": "icon.png", "sizes": "512x512", "type": "image/png" }]
+}
