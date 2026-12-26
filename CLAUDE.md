@@ -51,6 +51,8 @@ She likes simple, healthy food: lots of salads and raw dishes.
 - `schritte`: short, clear steps in "du" form.
 - `tags`: only from `roh, salat, schnell, warm, bowl, suppe, frühstück, snack, dressing, ofen, dessert, vegan, vegetarisch`.
   `roh` = nothing is cooked, baked or fried. `schnell` = 15 minutes or less.
+- `bild`: optional photo path like `bilder/<id>.jpg`. If the owner sends a photo of the dish, crop away Instagram's like/comment icons,
+  shrink it to at most 900 px a side (JPEG, quality 80) and save it in `bilder/` under the recipe's id.
 - `quelle`: the Instagram link if known (https only), else `""`.
 - `erstellt`: the date added, `YYYY-MM-DD`.
 - If the post names a dish but has no recipe (it's only in the video), write a simple fitting recipe and say so in `notiz`

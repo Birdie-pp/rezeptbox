@@ -55,6 +55,8 @@ select{width:auto}
 .grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
 .rc{background:var(--card);border-radius:18px;overflow:hidden;display:grid}
 .rc-main{background:none;border:0;text-align:left;padding:16px 16px 12px;display:grid;gap:4px;width:100%}
+.rc-img{display:block;width:calc(100% + 32px);margin:-16px -16px 8px;aspect-ratio:16/10;object-fit:cover;background:var(--okbg)}
+.hero{display:block;width:100%;max-height:52vh;object-fit:cover;background:var(--okbg)}
 .rc-t{font-family:"Young Serif",Georgia,serif;font-size:21px;line-height:1.15}
 .rc-m{color:var(--mute);font-size:15px;font-weight:600}
 .rc-z{color:var(--mute);font-size:15px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
@@ -176,11 +178,12 @@ function fridgeMatch(r){
   }
   return {have, miss, pantry, n: used.size};
 }
+const pic = r => /^bilder\/[a-z0-9-]+\.(jpg|jpeg|png|webp)$/.test(r.bild || '') ? r.bild : '';
 const names = zs => esc(zs.map(z => z.name).join(', '));
 
 function meta(r){ return [r.zeit_min ? r.zeit_min + ' Min' : '', ...(r.tags||[]).slice(0,3).map(cap), isFav(r) ? '★' : ''].filter(Boolean).map(esc).join(' · '); }
 function card(r, extra = ''){
-  return `<article class="rc"><button class="rc-main" data-act="open" data-id="${esc(r.id)}"><span class="rc-t">${esc(r.titel || 'Ohne Namen')}</span><span class="rc-m">${meta(r)}</span><span class="rc-z">${names((r.zutaten||[]).filter(z => !z.basis).slice(0,6))}</span></button>${extra ? `<div class="x-in">${extra}</div>` : ''}</article>`;
+  return `<article class="rc"><button class="rc-main" data-act="open" data-id="${esc(r.id)}">${pic(r) ? `<img class="rc-img" src="${pic(r)}" alt="" loading="lazy">` : ''}<span class="rc-t">${esc(r.titel || 'Ohne Namen')}</span><span class="rc-m">${meta(r)}</span><span class="rc-z">${names((r.zutaten||[]).filter(z => !z.basis).slice(0,6))}</span></button>${extra ? `<div class="x-in">${extra}</div>` : ''}</article>`;
 }
 const chips = (k, opts, cur) => `<div class="chips" role="group">${opts.map(([v,l]) => `<button class="chip" data-act="chip" data-k="${k}" data-v="${v}" aria-pressed="${v === cur}">${l}</button>`).join('')}</div>`;
 const emptyState = () => `<section class="empty"><h2 class="first" style="margin-top:0">Noch keine Rezepte</h2><p style="margin-top:10px">Schick neue Rezepte einfach weiter wie bisher, als Screenshot oder Link. Sie erscheinen dann hier.</p></section>`;
@@ -242,7 +245,7 @@ function vRezepte(){
 function vDetail(r){
   const q = String(r.quelle || '').trim(), c = local.cooked[r.id];
   return `<div class="sheet" role="dialog" aria-modal="true" aria-label="${esc(r.titel)}"><div class="sheet-top"><button data-act="close">‹ Zurück</button><button data-act="fav" aria-pressed="${isFav(r)}">${isFav(r) ? '★ Favorit' : '☆ Merken'}</button></div>
-  <div class="wrap"><h1 class="dt">${esc(r.titel)}</h1>${r.beschreibung ? `<p class="lead">${esc(r.beschreibung)}</p>` : ''}
+  ${pic(r) ? `<img class="hero" src="${pic(r)}" alt="${esc(r.titel)}">` : ''}<div class="wrap"><h1 class="dt">${esc(r.titel)}</h1>${r.beschreibung ? `<p class="lead">${esc(r.beschreibung)}</p>` : ''}
   <div class="facts">${r.zeit_min ? `<span><b>${esc(r.zeit_min)}</b> Min${r.zeit_geschaetzt ? ' (geschätzt)' : ''}</span>` : ''}${r.portionen ? `<span><b>${esc(r.portionen)}</b> ${r.portionen == 1 ? 'Portion' : 'Portionen'}</span>` : ''}</div>
   ${(r.tags||[]).length ? `<div class="pills">${r.tags.map(t => `<span>${esc(cap(t))}</span>`).join('')}</div>` : ''}
   <h2>Zutaten</h2><ul class="zl">${(r.zutaten||[]).map(z => `<li><label><input type="checkbox"><span>${z.menge ? `<b>${esc(z.menge)}</b> ` : ''}${esc(z.name)}${z.optional ? ' <span class="mute">(optional)</span>' : ''}</span></label></li>`).join('')}</ul>
