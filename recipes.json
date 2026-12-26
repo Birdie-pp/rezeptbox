@@ -368,7 +368,7 @@
  {
   "id": "gefuelltes-ofengemuese-mit-feta",
   "titel": "Gefülltes Ofengemüse mit Feta",
-  "beschreibung": "Weich gebackene Paprika oder Zucchini, gefüllt mit Feta und Kräutern.",
+  "beschreibung": "Weich gebackene Paprika oder Zucchini, gefüllt mit Feta und Kräutern, mit Pinienkernen und Petersilie.",
   "portionen": 2,
   "zeit_min": 40,
   "zeit_geschaetzt": true,
@@ -391,6 +391,20 @@
     "menge": "200 g",
     "name": "Feta",
     "key": "feta",
+    "basis": false,
+    "optional": false
+   },
+   {
+    "menge": "30 g",
+    "name": "Pinienkerne",
+    "key": "pinienkerne",
+    "basis": false,
+    "optional": false
+   },
+   {
+    "menge": "1/2 Bund",
+    "name": "Petersilie, gehackt",
+    "key": "petersilie",
     "basis": false,
     "optional": false
    },
@@ -428,7 +442,9 @@
    "Paprika längs halbieren und die Kerne entfernen. Zucchini längs halbieren und mit einem Löffel etwas aushöhlen.",
    "Feta zerbröseln und mit Thymian, Rosmarin, Pfeffer und 1 EL Olivenöl mischen. Das Zucchini-Innere kannst du klein schneiden und untermischen.",
    "Gemüse mit der Feta-Mischung füllen, auf das Blech legen und mit 1 EL Olivenöl beträufeln.",
-   "25 bis 30 Minuten backen, bis das Gemüse weich und der Feta leicht gebräunt ist."
+   "25 bis 30 Minuten backen, bis das Gemüse weich und der Feta leicht gebräunt ist.",
+   "Inzwischen die Pinienkerne in einer Pfanne ohne Fett kurz goldbraun rösten.",
+   "Gemüse mit Pinienkernen und Petersilie bestreuen und servieren."
   ],
   "tags": [
    "warm",
@@ -437,7 +453,8 @@
   ],
   "quelle": "",
   "notiz": "Mengen, Backzeit und Schritte ergänzt.",
-  "erstellt": "2026-12-26"
+  "erstellt": "2026-12-26",
+  "bild": "bilder/gefuelltes-ofengemuese-mit-feta.jpg"
  },
  {
   "id": "ofenfenchel-birnen-salat",
