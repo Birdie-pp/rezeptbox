@@ -363,5 +363,79 @@
   "quelle": "",
   "notiz": "Mit veganem Joghurt ist es vegan.",
   "erstellt": "2026-12-19"
+ },
+ {
+  "id": "gefuelltes-ofengemuese-mit-feta",
+  "titel": "Gefülltes Ofengemüse mit Feta",
+  "beschreibung": "Weich gebackene Paprika oder Zucchini, gefüllt mit Feta und Kräutern.",
+  "portionen": 2,
+  "zeit_min": 40,
+  "zeit_geschaetzt": true,
+  "zutaten": [
+   {
+    "menge": "4",
+    "name": "Spitzpaprika (oder 2 normale Paprika)",
+    "key": "paprika",
+    "basis": false,
+    "optional": false
+   },
+   {
+    "menge": "1",
+    "name": "Zucchini (dazu oder statt Paprika)",
+    "key": "zucchini",
+    "basis": false,
+    "optional": true
+   },
+   {
+    "menge": "200 g",
+    "name": "Feta",
+    "key": "feta",
+    "basis": false,
+    "optional": false
+   },
+   {
+    "menge": "1 TL",
+    "name": "Thymian, getrocknet",
+    "key": "thymian",
+    "basis": true,
+    "optional": false
+   },
+   {
+    "menge": "1 TL",
+    "name": "Rosmarin, getrocknet",
+    "key": "rosmarin",
+    "basis": true,
+    "optional": false
+   },
+   {
+    "menge": "2 EL",
+    "name": "Olivenöl",
+    "key": "olivenöl",
+    "basis": true,
+    "optional": false
+   },
+   {
+    "menge": "",
+    "name": "Pfeffer",
+    "key": "pfeffer",
+    "basis": true,
+    "optional": false
+   }
+  ],
+  "schritte": [
+   "Ofen auf 200 Grad Ober-/Unterhitze vorheizen und ein Blech mit Backpapier auslegen.",
+   "Paprika längs halbieren und die Kerne entfernen. Zucchini längs halbieren und mit einem Löffel etwas aushöhlen.",
+   "Feta zerbröseln und mit Thymian, Rosmarin, Pfeffer und 1 EL Olivenöl mischen. Das Zucchini-Innere kannst du klein schneiden und untermischen.",
+   "Gemüse mit der Feta-Mischung füllen, auf das Blech legen und mit 1 EL Olivenöl beträufeln.",
+   "25 bis 30 Minuten backen, bis das Gemüse weich und der Feta leicht gebräunt ist."
+  ],
+  "tags": [
+   "warm",
+   "ofen",
+   "vegetarisch"
+  ],
+  "quelle": "",
+  "notiz": "Mengen, Backzeit und Schritte ergänzt.",
+  "erstellt": "2026-12-26"
  }
 ]
