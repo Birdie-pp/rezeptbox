@@ -543,5 +543,119 @@
   "quelle": "",
   "notiz": "",
   "erstellt": "2026-12-26"
+ },
+ {
+  "id": "knuspriger-smashed-kartoffelsalat",
+  "titel": "Knuspriger Smashed-Kartoffelsalat",
+  "beschreibung": "Knusprig gebackene, zerdrückte Kartoffeln mit cremigem Dill-Dressing und Radieschen.",
+  "portionen": 10,
+  "zeit_min": 75,
+  "zeit_geschaetzt": true,
+  "zutaten": [
+   {
+    "menge": "2 kg",
+    "name": "kleine Kartoffeln (Drillinge)",
+    "key": "kartoffel",
+    "basis": false,
+    "optional": false
+   },
+   {
+    "menge": "2 EL",
+    "name": "Olivenöl",
+    "key": "olivenöl",
+    "basis": true,
+    "optional": false
+   },
+   {
+    "menge": "",
+    "name": "Salz",
+    "key": "salz",
+    "basis": true,
+    "optional": false
+   },
+   {
+    "menge": "60 g",
+    "name": "Mayonnaise",
+    "key": "mayonnaise",
+    "basis": false,
+    "optional": false
+   },
+   {
+    "menge": "60 g",
+    "name": "leichter griechischer Joghurt",
+    "key": "joghurt",
+    "basis": false,
+    "optional": false
+   },
+   {
+    "menge": "20 g",
+    "name": "frischer Dill, fein gehackt",
+    "key": "dill",
+    "basis": false,
+    "optional": false
+   },
+   {
+    "menge": "1/4",
+    "name": "rote Zwiebel, fein gewürfelt",
+    "key": "zwiebel",
+    "basis": false,
+    "optional": false
+   },
+   {
+    "menge": "30 g",
+    "name": "Staudensellerie, fein gewürfelt",
+    "key": "staudensellerie",
+    "basis": false,
+    "optional": false
+   },
+   {
+    "menge": "35 g",
+    "name": "Salatgurke, entkernt und fein gewürfelt",
+    "key": "gurke",
+    "basis": false,
+    "optional": false
+   },
+   {
+    "menge": "40 g",
+    "name": "Gewürzgurken, fein gewürfelt",
+    "key": "gewürzgurke",
+    "basis": false,
+    "optional": false
+   },
+   {
+    "menge": "",
+    "name": "Pfeffer",
+    "key": "pfeffer",
+    "basis": true,
+    "optional": false
+   },
+   {
+    "menge": "3 bis 4",
+    "name": "Radieschen, in dünnen Scheiben",
+    "key": "radieschen",
+    "basis": false,
+    "optional": false
+   }
+  ],
+  "schritte": [
+   "Ofen auf 180 Grad Umluft vorheizen.",
+   "Kartoffeln in einem großen Topf mit Salzwasser weich kochen, abgießen und einige Minuten ausdampfen lassen.",
+   "Kartoffeln auf ein Blech mit Backpapier legen und jede mit dem Boden eines Glases vorsichtig flach drücken.",
+   "Etwas abkühlen lassen, mit Olivenöl beträufeln und kräftig salzen.",
+   "30 bis 40 Minuten goldbraun und knusprig backen, nach der Hälfte wenden.",
+   "Inzwischen Mayonnaise, Joghurt, Dill, Zwiebel, Sellerie, Salatgurke und Gewürzgurken verrühren, mit Salz und Pfeffer abschmecken.",
+   "Kartoffeln auf einer Platte anrichten und das Dressing erst kurz vor dem Servieren darübergeben.",
+   "Mit Radieschen belegen und sofort servieren."
+  ],
+  "tags": [
+   "salat",
+   "warm",
+   "ofen",
+   "vegetarisch"
+  ],
+  "quelle": "",
+  "notiz": "Reicht für 8 bis 12 Personen. Kartoffeln (gekocht und zerdrückt) und Dressing kannst du vorbereiten und getrennt im Kühlschrank aufbewahren.",
+  "erstellt": "2026-12-26",
+  "bild": "bilder/knuspriger-smashed-kartoffelsalat.jpg"
  }
 ]
