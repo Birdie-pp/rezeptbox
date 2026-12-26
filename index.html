@@ -135,13 +135,12 @@ let local = {fav:{}, cooked:{}};
 try { const l = JSON.parse(localStorage.getItem('rb-local') || '{}'); local = {fav: l.fav || {}, cooked: l.cooked || {}}; } catch {}
 const saveLocal = () => { try { localStorage.setItem('rb-local', JSON.stringify(local)); } catch {} };
 
-const S = {view:'ideen', list:[], loaded:false, err:'', fridge:[], q:'', f:'alle', sort:'neu', shuffle:0, open:null};
+const S = {view:'ideen', list:[], loaded:false, err:'', fridge:[], q:'', f:'alle', sort:'neu', open:null};
 try { const f = JSON.parse(localStorage.getItem('rb-fridge') || '[]'); if (Array.isArray(f)) S.fridge = f.map(String); } catch {}
 
 const pad = n => String(n).padStart(2,'0');
 const today = () => { const d = new Date(); return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`; };
 const fmtDay = s => { const [y,m,d] = String(s).split('-').map(Number); return y ? new Date(y,m-1,d).toLocaleDateString('de-DE',{day:'numeric',month:'long'}) : ''; };
-const daysAgo = s => { const [y,m,d] = String(s||'').split('-').map(Number); if (!y) return 999; return Math.round((new Date(new Date().toDateString()) - new Date(y,m-1,d)) / 864e5); };
 const isFav = r => !!local.fav[r.id];
 function stem(w){ w = String(w||'').toLowerCase().trim().replace(/\s+/g,' '); if (SYN[w]) w = SYN[w]; if (w.length > 4) { if (w.endsWith('en')) w = w.slice(0,-2); else if (/[nes]$/.test(w)) w = w.slice(0,-1); } return w; }
 function localKey(name){ const s = String(name||'').toLowerCase().replace(/\(.*?\)/g,' ').replace(/[^a-zäöüß\s-]/g,' ').trim(); const w = s.split(/\s+/).filter(Boolean).pop() || s; return SYN[s] || SYN[w] || w; }
@@ -151,7 +150,6 @@ function hits(term, z){
   if (z.basis) return k === t;
   return k === t || (t.length >= 3 && (k.includes(t) || n.includes(t))) || (k.length >= 3 && t.includes(k));
 }
-function rng(seed){ let h = 2166136261; for (const c of seed) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return () => { h += 0x6D2B79F5; let t = h; t = Math.imul(t ^ t >>> 15, t | 1); t ^= t + Math.imul(t ^ t >>> 7, t | 61); return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 function toast(msg){ const t = $('#toast'); t.textContent = msg; t.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => t.hidden = true, 3200); }
 
 function applyFilter(list, f){
@@ -161,13 +159,6 @@ function applyFilter(list, f){
   return list.filter(r => (r.tags||[]).includes(f));
 }
 const byNewest = (a,b) => String(b.erstellt||'').localeCompare(String(a.erstellt||''));
-function pickDaily(pool, n){
-  const fresh = pool.filter(r => daysAgo(local.cooked[r.id]) > 5);
-  const src = (fresh.length >= n ? fresh : pool).slice().sort((a,b) => a.id < b.id ? -1 : 1);
-  const rand = rng(today() + '|' + S.shuffle + '|' + S.f);
-  for (let i = src.length - 1; i > 0; i--) { const j = Math.floor(rand() * (i + 1)); [src[i], src[j]] = [src[j], src[i]]; }
-  return src.slice(0, n);
-}
 function fridgeMatch(r){
   const used = new Set(), have = [], miss = [], pantry = [];
   for (const z of (r.zutaten||[])) {
@@ -191,13 +182,11 @@ const loading = () => `<p class="mute" style="margin-top:24px">Rezepte werden ge
 
 function vIdeen(){
   if (!S.list.length) return emptyState();
-  const pool = applyFilter(S.list, S.f), picks = pickDaily(pool, 3);
+  const L = applyFilter(S.list, S.f).slice().sort(byNewest);
   return `<section class="ask"><label for="home-fridge">Was hast du noch da?</label>
     <form data-form="homefridge" class="row"><input id="home-fridge" placeholder="z. B. Paprika, Gurke" autocomplete="off" enterkeyhint="search"><button class="btn">Suchen</button></form></section>
-  <h2>Vorschläge für heute</h2>${chips('f', FILTERS, S.f)}
-  <div class="grid">${picks.length ? picks.map(r => card(r)).join('') : `<p class="mute">${S.f === 'fav' ? 'Noch keine Favoriten. Tippe in einem Rezept oben auf „Merken“.' : 'Dazu gibt es noch kein Rezept.'}</p>`}</div>
-  ${pool.length > 3 ? '<button class="btn ghost wide" data-act="shuffle">Andere Vorschläge</button>' : ''}
-  <h2>Zuletzt dazugekommen</h2><div class="grid">${S.list.slice().sort(byNewest).slice(0,3).map(r => card(r)).join('')}</div>`;
+  <h2>Rezepte</h2>${chips('f', FILTERS, S.f)}
+  <div class="grid">${L.length ? L.map(r => card(r)).join('') : `<p class="mute">${S.f === 'fav' ? 'Noch keine Favoriten. Tippe in einem Rezept oben auf „Merken“.' : 'Dazu gibt es noch kein Rezept.'}</p>`}</div>`;
 }
 function topIngredients(){
   const c = new Map();
@@ -284,8 +273,7 @@ document.addEventListener('click', async e => {
   const b = e.target.closest('[data-act]'); if (!b) return;
   const a = b.dataset.act, cur = S.open && S.list.find(r => r.id === S.open);
   if (a === 'nav') return go(b.dataset.v);
-  if (a === 'chip') { S[b.dataset.k] = b.dataset.v; S.shuffle = 0; const y = scrollY; render(); scrollTo(0, y); return; }
-  if (a === 'shuffle') { S.shuffle++; const y = scrollY; render(); scrollTo(0, y); return; }
+  if (a === 'chip') { S[b.dataset.k] = b.dataset.v; const y = scrollY; render(); scrollTo(0, y); return; }
   if (a === 'open') { S.open = b.dataset.id; renderSheet(); return; }
   if (a === 'close') { S.open = null; render(); return; }
   if (a === 'addf') { addFridge(b.dataset.v); render(); return; }
