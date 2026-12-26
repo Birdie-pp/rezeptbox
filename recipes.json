@@ -437,5 +437,111 @@
   "quelle": "",
   "notiz": "Mengen, Backzeit und Schritte ergänzt.",
   "erstellt": "2026-12-26"
+ },
+ {
+  "id": "ofenfenchel-birnen-salat",
+  "titel": "Ofenfenchel-Birnen-Salat",
+  "beschreibung": "Warmer Salat aus geröstetem Fenchel und Birnen mit Ahorn-Senf-Dressing.",
+  "portionen": 4,
+  "zeit_min": 35,
+  "zeit_geschaetzt": false,
+  "zutaten": [
+   {
+    "menge": "1",
+    "name": "Fenchelknolle",
+    "key": "fenchel",
+    "basis": false,
+    "optional": false
+   },
+   {
+    "menge": "3",
+    "name": "rote Birnen",
+    "key": "birne",
+    "basis": false,
+    "optional": false
+   },
+   {
+    "menge": "2 EL",
+    "name": "Olivenöl (zum Rösten)",
+    "key": "olivenöl",
+    "basis": true,
+    "optional": false
+   },
+   {
+    "menge": "1 TL",
+    "name": "grobes Salz",
+    "key": "salz",
+    "basis": true,
+    "optional": false
+   },
+   {
+    "menge": "1/2 TL",
+    "name": "schwarzer Pfeffer",
+    "key": "pfeffer",
+    "basis": true,
+    "optional": false
+   },
+   {
+    "menge": "1 Handvoll",
+    "name": "Walnüsse, gehackt",
+    "key": "walnuss",
+    "basis": false,
+    "optional": false
+   },
+   {
+    "menge": "3 EL",
+    "name": "Olivenöl (fürs Dressing)",
+    "key": "olivenöl",
+    "basis": true,
+    "optional": false
+   },
+   {
+    "menge": "1 EL",
+    "name": "Rotweinessig",
+    "key": "essig",
+    "basis": true,
+    "optional": false
+   },
+   {
+    "menge": "1 EL",
+    "name": "Dijonsenf",
+    "key": "senf",
+    "basis": true,
+    "optional": false
+   },
+   {
+    "menge": "1 EL",
+    "name": "Ahornsirup",
+    "key": "ahornsirup",
+    "basis": true,
+    "optional": false
+   },
+   {
+    "menge": "",
+    "name": "Salz und Pfeffer (fürs Dressing)",
+    "key": "salz",
+    "basis": true,
+    "optional": false
+   }
+  ],
+  "schritte": [
+   "Ofen auf 200 Grad vorheizen.",
+   "Fenchel vierteln und etwas Fenchelgrün zum Garnieren beiseitelegen. Birnen in je 8 Spalten schneiden.",
+   "Fenchel und Birnen auf ein Blech legen, mit 2 EL Olivenöl, Salz und Pfeffer gut mischen.",
+   "15 bis 20 Minuten rösten, bis beides weich ist, aber noch die Form hält.",
+   "Inzwischen 3 EL Olivenöl, Essig, Senf und Ahornsirup verquirlen und mit Salz und Pfeffer abschmecken.",
+   "Dressing auf einem Teller verstreichen und Fenchel und Birnen darauf anrichten.",
+   "Mit Walnüssen und Fenchelgrün bestreuen."
+  ],
+  "tags": [
+   "salat",
+   "warm",
+   "ofen",
+   "vegan",
+   "vegetarisch"
+  ],
+  "quelle": "",
+  "notiz": "",
+  "erstellt": "2026-12-26"
  }
 ]
