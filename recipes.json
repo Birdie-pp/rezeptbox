@@ -368,7 +368,7 @@
  {
   "id": "gefuelltes-ofengemuese-mit-feta",
   "titel": "Gefülltes Ofengemüse mit Feta",
-  "beschreibung": "Weich gebackene Paprika oder Zucchini, gefüllt mit Feta und Kräutern.",
+  "beschreibung": "Weich gebackene Paprika oder Zucchini, gefüllt mit Feta und Kräutern, mit Pinienkernen und Petersilie.",
   "portionen": 2,
   "zeit_min": 40,
   "zeit_geschaetzt": true,
@@ -391,6 +391,20 @@
     "menge": "200 g",
     "name": "Feta",
     "key": "feta",
+    "basis": false,
+    "optional": false
+   },
+   {
+    "menge": "30 g",
+    "name": "Pinienkerne",
+    "key": "pinienkerne",
+    "basis": false,
+    "optional": false
+   },
+   {
+    "menge": "1/2 Bund",
+    "name": "Petersilie, gehackt",
+    "key": "petersilie",
     "basis": false,
     "optional": false
    },
@@ -428,7 +442,9 @@
    "Paprika längs halbieren und die Kerne entfernen. Zucchini längs halbieren und mit einem Löffel etwas aushöhlen.",
    "Feta zerbröseln und mit Thymian, Rosmarin, Pfeffer und 1 EL Olivenöl mischen. Das Zucchini-Innere kannst du klein schneiden und untermischen.",
    "Gemüse mit der Feta-Mischung füllen, auf das Blech legen und mit 1 EL Olivenöl beträufeln.",
-   "25 bis 30 Minuten backen, bis das Gemüse weich und der Feta leicht gebräunt ist."
+   "25 bis 30 Minuten backen, bis das Gemüse weich und der Feta leicht gebräunt ist.",
+   "Inzwischen die Pinienkerne in einer Pfanne ohne Fett kurz goldbraun rösten.",
+   "Gemüse mit Pinienkernen und Petersilie bestreuen und servieren."
   ],
   "tags": [
    "warm",
@@ -437,7 +453,8 @@
   ],
   "quelle": "",
   "notiz": "Mengen, Backzeit und Schritte ergänzt.",
-  "erstellt": "2026-12-26"
+  "erstellt": "2026-12-26",
+  "bild": "bilder/gefuelltes-ofengemuese-mit-feta.jpg"
  },
  {
   "id": "ofenfenchel-birnen-salat",
@@ -659,5 +676,75 @@
   "notiz": "Reicht für 8 bis 12 Personen. Kartoffeln (gekocht und zerdrückt) und Dressing kannst du vorbereiten und getrennt im Kühlschrank aufbewahren.",
   "erstellt": "2026-12-26",
   "bild": "bilder/knuspriger-smashed-kartoffelsalat.jpg"
+ },
+ {
+  "id": "gefuellter-kuerbis-mediterran",
+  "titel": "Gefüllter Kürbis mediterran",
+  "beschreibung": "Hokkaido mit Feta, Tomaten und Zwiebel, aus dem Ofen oder der Heißluftfritteuse.",
+  "portionen": 2,
+  "zeit_min": 45,
+  "zeit_geschaetzt": true,
+  "zutaten": [
+   {
+    "menge": "1",
+    "name": "Hokkaido-Kürbis",
+    "key": "kürbis",
+    "basis": false,
+    "optional": false
+   },
+   {
+    "menge": "100 bis 200 g",
+    "name": "Feta (oder dein Lieblingskäse)",
+    "key": "feta",
+    "basis": false,
+    "optional": false
+   },
+   {
+    "menge": "1",
+    "name": "Zwiebel",
+    "key": "zwiebel",
+    "basis": false,
+    "optional": false
+   },
+   {
+    "menge": "50 g",
+    "name": "Tomaten (eine Handvoll)",
+    "key": "tomate",
+    "basis": false,
+    "optional": false
+   },
+   {
+    "menge": "1 EL",
+    "name": "Öl oder Butter",
+    "key": "öl",
+    "basis": true,
+    "optional": false
+   },
+   {
+    "menge": "",
+    "name": "Salz, Pfeffer und Gewürze nach Geschmack",
+    "key": "salz",
+    "basis": true,
+    "optional": false
+   }
+  ],
+  "schritte": [
+   "Oben vom Kürbis einen Deckel abschneiden und die Kerne mit einem Löffel herausschaben.",
+   "Vorbacken in der Heißluftfritteuse: Kürbis mit der Öffnung nach unten bei 180 Grad etwa 10 Minuten backen, dann umdrehen und 5 Minuten leer weiterbacken.",
+   "Oder vorbacken im Ofen: Ofen auf 200 Grad Ober-/Unterhitze (180 Grad Umluft) vorheizen. Kürbis mit der Öffnung nach unten auf ein Blech mit Backpapier legen, etwa 25 Minuten backen, dann umdrehen und 5 Minuten leer weiterbacken.",
+   "Inzwischen Zwiebel klein schneiden und in einer Pfanne in Öl oder Butter anrösten. Tomaten und Feta würfeln.",
+   "Zwiebel, Tomaten und Feta in einer Schüssel mischen und nach Geschmack würzen.",
+   "Kürbis füllen und fertig backen: in der Heißluftfritteuse 15 bis 20 Minuten bei 180 Grad, im Ofen 20 bis 25 Minuten bei gleicher Temperatur wie vorher.",
+   "Mit einem Messer einstechen: Ist der Kürbis weich, ist er fertig. Direkt heiß servieren."
+  ],
+  "tags": [
+   "warm",
+   "ofen",
+   "vegetarisch"
+  ],
+  "quelle": "",
+  "notiz": "Die Zeit gilt für die Heißluftfritteuse, im Ofen dauert es etwa 65 Minuten. Die Ofenzeiten sind geschätzt. Je nach Größe des Kürbisses dauert es kürzer oder länger.",
+  "erstellt": "2026-12-26",
+  "bild": "bilder/gefuellter-kuerbis-mediterran.jpg"
  }
 ]
