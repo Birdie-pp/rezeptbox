@@ -746,5 +746,127 @@
   "notiz": "Die Zeit gilt für die Heißluftfritteuse, im Ofen dauert es etwa 65 Minuten. Die Ofenzeiten sind geschätzt. Je nach Größe des Kürbisses dauert es kürzer oder länger.",
   "erstellt": "2026-12-26",
   "bild": "bilder/gefuellter-kuerbis-mediterran.jpg"
+ },
+ {
+  "id": "zuckerschoten-salat-mit-feta-und-minze",
+  "titel": "Zuckerschoten-Salat mit Feta und Minze",
+  "beschreibung": "Knackiger Rohkostsalat mit Radieschen, Mais und cremigem Minz-Dressing.",
+  "portionen": 4,
+  "zeit_min": 20,
+  "zeit_geschaetzt": true,
+  "zutaten": [
+   {
+    "menge": "225 g",
+    "name": "Zuckerschoten, in dünnen Streifen",
+    "key": "zuckerschote",
+    "basis": false,
+    "optional": false
+   },
+   {
+    "menge": "115 g",
+    "name": "Radieschen, in Stiften",
+    "key": "radieschen",
+    "basis": false,
+    "optional": false
+   },
+   {
+    "menge": "1 kleine",
+    "name": "rote Zwiebel, gewürfelt",
+    "key": "zwiebel",
+    "basis": false,
+    "optional": false
+   },
+   {
+    "menge": "120 g",
+    "name": "Salatgurke, in Scheiben",
+    "key": "gurke",
+    "basis": false,
+    "optional": false
+   },
+   {
+    "menge": "150 g",
+    "name": "Mais (Dose oder frisch)",
+    "key": "mais",
+    "basis": false,
+    "optional": false
+   },
+   {
+    "menge": "150 g",
+    "name": "Feta, zerbröselt",
+    "key": "feta",
+    "basis": false,
+    "optional": false
+   },
+   {
+    "menge": "1 Handvoll",
+    "name": "frische Minze, gehackt (für den Salat)",
+    "key": "minze",
+    "basis": false,
+    "optional": false
+   },
+   {
+    "menge": "1 Handvoll",
+    "name": "frische Minze (fürs Dressing)",
+    "key": "minze",
+    "basis": false,
+    "optional": false
+   },
+   {
+    "menge": "1 EL",
+    "name": "Dijonsenf",
+    "key": "senf",
+    "basis": true,
+    "optional": false
+   },
+   {
+    "menge": "1 EL",
+    "name": "Honig oder Agavendicksaft",
+    "key": "honig",
+    "basis": true,
+    "optional": false
+   },
+   {
+    "menge": "60 ml",
+    "name": "Olivenöl",
+    "key": "olivenöl",
+    "basis": true,
+    "optional": false
+   },
+   {
+    "menge": "3 EL",
+    "name": "Zitronensaft",
+    "key": "zitrone",
+    "basis": false,
+    "optional": false
+   },
+   {
+    "menge": "",
+    "name": "Salz",
+    "key": "salz",
+    "basis": true,
+    "optional": false
+   },
+   {
+    "menge": "",
+    "name": "schwarzer Pfeffer",
+    "key": "pfeffer",
+    "basis": true,
+    "optional": false
+   }
+  ],
+  "schritte": [
+   "Fürs Dressing Minze, Senf, Honig, Olivenöl, Zitronensaft, Salz und Pfeffer im Mixer cremig pürieren.",
+   "Zuckerschoten, Radieschen, Zwiebel, Gurke und Mais mit Feta und gehackter Minze in eine große Schüssel geben.",
+   "Dressing darübergeben, alles mischen und servieren."
+  ],
+  "tags": [
+   "roh",
+   "salat",
+   "vegetarisch"
+  ],
+  "quelle": "",
+  "notiz": "Das Dressing hält abgedeckt im Kühlschrank bis zu 2 Tage. Misch den Salat höchstens 2 Stunden vor dem Essen, damit das Gemüse knackig bleibt. Schmeck das Dressing mit Honig, Zitrone, Salz und Pfeffer ab.",
+  "erstellt": "2026-12-26",
+  "bild": "bilder/zuckerschoten-salat-mit-feta-und-minze.jpg"
  }
 ]
